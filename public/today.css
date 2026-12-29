@@ -1,0 +1,253 @@
+/* Today's look: navy, brass lines, engraved names, parchment. The values of all colours, by their job, and what only this look has. mist.css has the same for
+   Mist. The other files are for both. :where() keeps the weight of a rule as if it stood in style.css, which comes after this. */
+@font-face {
+  font-family: Cinzel;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/cinzel-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Cinzel;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/cinzel-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: Cabin;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/cabin-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: Cabin;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/cabin-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+:root {
+  color-scheme: dark;
+  --text: Cabin, "Gill Sans", sans-serif;
+  --title: Cinzel, "Times New Roman", serif;
+
+  /* Grounds */
+  --page: #0c1d2e;
+  --page-veil: #0c1d2eeb;
+  --surface: #10263b; /* what lies on the page or the map: panels, dialogs, sheets */
+  --surface-veil: #10263be8;
+  --sunk: #081624; /* what is let into it: boxes to write in, code */
+  --sunk-veil: #081624cc;
+  --box: #10253a;
+  --well: #0c1f31;
+  --button: #1a3751;
+  --over: #25486a; /* under the pointer, or chosen */
+  --pressed: #0a1a2a;
+  --row-over: #12283c;
+  --row-here: #18334b;
+  --tile: #14304a; /* a block of choices */
+  --tile-over: #1c3d5b;
+  --tile-pressed: #244a6c;
+  --mine: #1c3a55; /* the player's own words */
+  --fresh: #d8ab5424; /* what is new or meant */
+  --picked: #ffffff0d;
+  --track: #2c4559;
+  --viewer: #07111bf7;
+  --shade: #0a1a2aa6; /* over what is not to be touched now */
+  --shade-low: #06121e99;
+  --paper: #e8d9b5; /* unexplored land, and letters */
+  --stone: #efe3c6;
+
+  /* Lines */
+  --rule: #2b4760;
+  --tile-line: #24435f;
+  --well-line: #38536a;
+  --table-line: #3a566c;
+  --pill-line: #35536b;
+  --rim: #8d7442; /* around what can be tapped or written in */
+  --frame: #d8ab54;
+  --hairline: #d8ab5438;
+  --ring: #7f97aa;
+  --focus: #f0cf87;
+  --face-edge: #0a1a2a99;
+
+  /* Lettering */
+  --ink: #f7eedb;
+  --reading: #cbd6dc;
+  --head-ink: #dbe2e3;
+  --list-ink: #dbe3e7;
+  --muted: #b9c6cf;
+  --soft: var(--muted);
+  --hint: #9fb0bc;
+  --faint: #8799a6;
+  --link: #f0cf87; /* words that can be tapped */
+  --sign: #d8ab54; /* small pictures beside words */
+  --star: #8a5d0c;
+  --paper-ink: #2b2a33;
+  --paper-soft: #5b4c39;
+
+  /* What stands out */
+  --accent: #d8ab54;
+  --on-accent: #21180a;
+  --signal: #f0cf87; /* dots and marks */
+  --main: linear-gradient(#e9c474, #cf9f45);
+  --main-over: linear-gradient(#f5d68e, #dcae55);
+  --main-pressed: #c4943c;
+  --main-edge: #f3d796;
+  --off: #1b3044;
+  --off-edge: #435567;
+  --off-ink: #9aaab6;
+  --tapped: #f3d79640;
+
+  /* Good, bad, busy */
+  --good: #9bcf8a;
+  --good-edge: #d3efc6;
+  --bad: #ff9c85;
+  --alert: #c14b36;
+  --on-alert: #fff;
+  --down: #e8553a;
+  --alarm: #3a2730;
+  --alarm-edge: #c4644f;
+  --on-alarm: #ffc0af;
+  --danger-edge: #a4523f;
+  --danger-over: #7f3527;
+  --on-danger: #fff;
+  --worst: #b3261e;
+  --worst-edge: #ffd3c7;
+  --working: #35684b;
+  --on-working: #eaf6e4;
+  --busy: #1f5f7a;
+  --busy-edge: #3f7f9a;
+  --busy-ink: #9fd0e2;
+  --renew: #1d4a3a;
+
+  /* What a stranger wrote. It looks like nothing else */
+  --strange: #1f1f1f;
+  --strange-head: #3a3a39;
+  --strange-rail: #8b8b86;
+  --strange-ink: #e6e6e3;
+  --strange-soft: #d2d2cf;
+  --strange-title: #f1f1ee;
+  --hidden: #6e4a12;
+  --on-hidden: #ffe2a8;
+
+  --nobody: #efe3c6; /* behind the face of a governor whose town has no colour yet */
+
+  /* The door: signing in, and the window with the devices */
+  --door-text: Cabin, system-ui, sans-serif;
+  --door-title: Cinzel, Georgia, serif;
+  --door: #0b1c2a;
+  --door-ink: #efe3c6;
+  --on-door-ink: #10263b;
+  --door-soft: #dccfb4;
+  --door-note: #ddcba8;
+  --door-bad: #ffd2be;
+  --door-edge: #8e733f;
+  --door-line: #7d693e;
+  --door-button: #142e44;
+  --door-button-edge: #927441;
+  --door-over: #243f55;
+  --on-door-main: #10263b;
+  --door-main-over: #e7bf74;
+  --door-main-pressed: #c99a45;
+  --door-shade: #091821aa;
+  --door-drop: 0 1.25rem 3rem #030b1599;
+
+  /* The page of the terminals */
+  --term: #081522; /* the screen itself */
+  --term-ink: #efe3c6;
+  --term-cursor: #e6bf74;
+  --term-picked: #435674;
+  --term-scroll: #50687e;
+  --term-box: #081522;
+  --term-shade: #081522c9;
+  --term-line: #536274;
+  --term-edge: #827253;
+  --term-focus: #e6bf74;
+  --term-soft: #c1ccda;
+  --term-down: #f0c77b;
+  --term-end: #ffc2ac;
+  --term-on-accent: #0c1d2e;
+
+  --drop: 0 6px 18px #06121e73;
+  --rise: 0 -6px 20px #06121e73;
+  --rise-sheet: 0 -8px 28px #06121e8c;
+  --lifted: 0 10px 14px #06121ea6;
+}
+
+:where([data-look="today"]) #council { --rule: #223c53; --soft: #a9b8c3; } /* a quieter field, for reading */
+[data-look="today"] :is(.order, .order + .trail) { border-bottom-color: #2b4760; }
+:where([data-look="today"]) .crest { filter: drop-shadow(0 1px 1px #0006); }
+:where([data-look="today"]) .crest path { stroke: var(--stone); stroke-width: 1.8; }
+
+/* Framed surfaces: navy field, brass rule, a second hairline inside like a map border */
+:where([data-look="today"]) #panel, :where([data-look="today"]) #corner .chart, :where([data-look="today"]) dialog, :where([data-look="today"]) #prompt, :where([data-look="today"]) #tip, :where([data-look="today"]) .toast { border: 1px solid var(--frame); border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--hairline), var(--drop); }
+:where([data-look="today"]) #bar { background: linear-gradient(#17324a, var(--surface)); border-bottom: 1px solid var(--frame); box-shadow: inset 0 -4px 0 var(--surface), inset 0 -5px 0 var(--hairline), var(--drop); }
+
+/* Names and signs on the map: ribbons and plaques */
+:where([data-look="today"]) .banner { filter: drop-shadow(0 2px 3px #0a1a2a80); }
+:where([data-look="today"]) .banner .ribbon { height: 30px; padding: 0 24px 0 20px; background: var(--fill); color: var(--on); clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%); }
+:where([data-look="today"]) .banner .ribbon::after { content: ""; position: absolute; inset: 2.5px 0; border-block: 1px solid var(--on); opacity: 0.45; }
+:where([data-look="today"]) .banner .plaque { height: 21px; margin-top: -2px; padding: 0 9px; border: 1px solid var(--frame); border-radius: 0 0 5px 5px; background: var(--surface); font-size: 12.5px; }
+:where([data-look="today"]) .banner .governor-state { padding-right: 5px; border-right: 1px solid var(--rim); }
+:where([data-look="today"]) .banner .population.crowded { color: #9de0c9; }
+:where([data-look="today"]) .banner .mark { top: -9px; right: -7px; }
+:where([data-look="today"]) .banner:hover .ribbon, :where([data-look="today"]) .banner[aria-pressed="true"] .ribbon { filter: brightness(1.12) saturate(1.1); }
+:where([data-look="today"]) .banner[aria-pressed="true"] { filter: drop-shadow(0 0 1px var(--stone)) drop-shadow(0 2px 5px #0a1a2acc); }
+:where([data-look="today"]) .banner.far .plaque { height: 19px; padding-inline: 6px; }
+:where([data-look="today"]) .banner.far .governor-state { display: none; }
+:where([data-look="today"]) .banner.far .ribbon { height: 24px; padding: 0 18px 0 14px; gap: 5px; }
+:where([data-look="today"]) .banner.far b { font-size: 12px; }
+:where([data-look="today"]) .banner.tiny .ribbon { clip-path: none; background: none; padding: 0; }
+:where([data-look="today"]) .mark { border: 1.5px solid #fff3d0; background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 4px #0a1a2a80; }
+:where([data-look="today"]) .mark:is(.decide, .permission, .error) { background: #b23a27; color: #fff8ea; }
+:where([data-look="today"]) .flag { height: 25px; padding: 0 9px 0 7px; border: 1px solid var(--frame); border-radius: 13px; background: var(--surface); box-shadow: 0 2px 5px #0a1a2a66; }
+:where([data-look="today"]) .flag:hover, :where([data-look="today"]) .flag[aria-pressed="true"] { background: var(--over); border-color: var(--focus); }
+:where([data-look="today"]) .flag.calls { background: var(--accent); border-color: #fff3d0; color: var(--on-accent); }
+:where([data-look="today"]) .flag.site { background: var(--stone); border-color: #7b6238; color: var(--paper-ink); }
+:where([data-look="today"]) .flag.site:hover { background: #fffaf0; }
+:where([data-look="today"]) .flag.find { background: var(--stone); border: 1px dashed #6b5227; color: var(--paper-ink); font-weight: 700; }
+:where([data-look="today"]) .flag.find:hover, :where([data-look="today"]) .flag.find[aria-pressed="true"] { background: #fffaf0; }
+:where([data-look="today"]) .flag.find.calls { background: var(--accent); }
+:where([data-look="today"]) .seal { border: 1.5px solid #eac264; background: #403e57; color: #f9f6f0; }
+:where([data-look="today"]) .city-name { color: #33314a; filter: drop-shadow(0 2px 3px #0a1a2a80); }
+:where([data-look="today"]) .city-name .city-plate { border: 1.5px solid #565470; border-radius: 16px; background: #f9f6f0; }
+:where([data-look="today"]) .city-name small { border-radius: 0 0 7px 7px; background: #403e57; color: #f1eef8; }
+:where([data-look="today"]) .city-name .dot { box-shadow: 0 0 0 2px #403e57; }
+:where([data-look="today"]) .city-name:hover .city-plate, :where([data-look="today"]) .city-name[aria-pressed="true"] .city-plate { background: #fff; border-color: #33314a; }
+
+/* What a governor said last, on parchment */
+:where([data-look="today"]) .letter { border: 1px solid #bfa775; border-radius: 2px; background: linear-gradient(165deg, #f3e8cc, var(--paper)); box-shadow: inset 0 0 14px #b99d6240; }
+:where([data-look="today"]) .letter :is(.prose a, .web) { color: #22557c; }
+:where([data-look="today"]) .letter .prose code, :where([data-look="today"]) .letter .code-block { background: #d9c79a80; }
+:where([data-look="today"]) .letter .card-lines { border-top: 1px solid #0002; }
+:where([data-look="today"]) .letter .card-line .icon { color: #8a5d0c; }
+:where([data-look="today"]) .letter .btn:not(.main) { background: none; border-color: #8b7346; color: var(--paper-ink); }
+:where([data-look="today"]) .letter .btn:not(.main):hover { background: #dcc99b; }
+:where([data-look="today"]) .letter .prose li::marker { color: #7a5a1c; }
+
+/* The big button is a dial */
+:where([data-look="today"]) .turn .dial { filter: drop-shadow(0 6px 9px #06121e80); }
+:where([data-look="today"]) .turn .rim { fill: #b88c3c; stroke: var(--main-edge); stroke-width: 1.2; }
+:where([data-look="today"]) .turn .well { fill: var(--pressed); stroke: #5d4820; stroke-width: 1.5; }
+:where([data-look="today"]) .turn .face { fill: var(--button); stroke: var(--frame); stroke-width: 1.5; }
+:where([data-look="today"]) .turn .notches { fill: none; stroke: #5f481b; stroke-width: 5; stroke-dasharray: 1.4 7.24; }
+:where([data-look="today"]) .turn .clock { stroke: var(--focus); }
+:where([data-look="today"]) .turn .label { border: 1px solid var(--frame); border-radius: 3px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--surface), inset 0 0 0 3px var(--hairline), var(--drop); }
+:where([data-look="today"]) .turn:hover .face { fill: var(--over); }
+:where([data-look="today"]) .turn.calls .face { fill: #7e2c1e; }
+:where([data-look="today"]) .turn.calls:hover .face { fill: #97382a; }
+:where([data-look="today"]) .turn.news .face { fill: #6c5120; }
+:where([data-look="today"]) .turn.news:hover .face { fill: #806128; }
+:where([data-look="today"]) #prompt.hail p { color: #dfe5e3; }
+
+/* A town is founded: a banner that unrolls */
+:where([data-look="today"]) .founding div { background: linear-gradient(#f5ead0, var(--paper)); clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%, 26px 50%); animation: unfurl 3.2s var(--ease) both; }
+@keyframes unfurl {
+  0% { clip-path: polygon(50% 0, 50% 0, 50% 50%, 50% 100%, 50% 100%, 50% 50%); }
+  28%, 82% { clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%, 26px 50%); opacity: 1; }
+  100% { clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%, 26px 50%); opacity: 0; }
+}

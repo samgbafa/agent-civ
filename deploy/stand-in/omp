@@ -1,0 +1,7 @@
+#!/bin/sh
+# Only the read-only commands the map issues, with no configured accounts or fallback chains.
+case "$1 $2 $3" in
+  'config get retry.fallbackChains') printf '%s\n' '{"value":{}}' ;;
+  'usage --json --no-extensions') printf '%s\n' '[]' ;;
+  *) printf '%s\n' 'stand-in: unsupported omp command' >&2; exit 1 ;;
+esac

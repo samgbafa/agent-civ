@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#10263b">
+  <title>Terminals · Agent Civ</title>
+  <script src="/look-first.js"></script>
+  <link rel="stylesheet" href="/today.css">
+  <link rel="stylesheet" href="/terminal.css">
+  <link rel="stylesheet" href="/mist.css">
+  <script type="module" src="/terminal.js"></script>
+</head>
+<body>
+  <main id="terminals">
+    <header>
+      <a id="back" href="/">‹ Map</a>
+      <div class="terminal-heading"><h1>Terminals</h1><p id="folder"></p></div>
+      <div id="actions"></div>
+    </header>
+    <p id="status" role="status"></p>
+    <section id="directory" aria-label="Terminal list"></section>
+    <section id="screen" aria-label="Terminal screen" hidden></section>
+    <div id="keys" role="group" aria-label="Terminal keys" hidden></div>
+  </main>
+  <dialog id="prompt" aria-labelledby="prompt-title">
+    <form method="dialog">
+      <h2 id="prompt-title"></h2>
+      <p id="prompt-intro"></p>
+      <label id="prompt-label"><span></span><textarea rows="3" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea></label>
+      <div class="prompt-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button id="prompt-go" value="go"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

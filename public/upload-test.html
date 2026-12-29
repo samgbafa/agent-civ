@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload speed · Agent Civ</title>
+  <script src="/look-first.js"></script>
+  <link rel="stylesheet" href="/today.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/mist.css">
+  <style>
+    body { overflow: auto; color: var(--ink); background: var(--surface); }
+    main { max-width: 46ch; margin: 0 auto; padding: clamp(2rem, 12vh, 7rem) 1.25rem 2rem; }
+    h1 { font-family: var(--title); color: var(--link); }
+    p { line-height: 1.55; }
+    output { display: block; min-height: 4.65em; margin: 1.25rem 0; line-height: 1.55; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    .btn:disabled { color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+  </style>
+  <script type="module" src="/upload-test.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Upload speed</h1>
+    <p>Keep this tab open for ten seconds. The map sends test data, not your files, and saves nothing.</p>
+    <output id="result" role="status">Measuring upload speed…</output>
+    <nav aria-label="Upload speed actions">
+      <button class="btn" type="button" disabled>Measure again</button>
+      <a href="/">Back to the map</a>
+    </nav>
+    <noscript>This test needs JavaScript.</noscript>
+  </main>
+</body>
+</html>

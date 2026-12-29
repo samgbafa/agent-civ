@@ -1,0 +1,114 @@
+/* Advisors: the governors' faces, but framed portraits on paper, and always below or beside what belongs to governors */
+.face.framed { border-color: var(--frame); border-radius: 18%; }
+
+/* On the map: a portrait at the tile or the town while a visit looks */
+.looker { display: flex; padding: 0; border: 0; background: none; filter: drop-shadow(0 2px 3px var(--shade)); }
+button.looker { pointer-events: auto; }
+button.looker::before { content: ""; position: absolute; inset: -5px; }
+.looker .face { box-shadow: 0 0 0 1.5px var(--paper-ink); }
+.looker .face + .face { margin-left: -12px; }
+.looker .badge { right: -7px; bottom: -5px; border: 0; background: var(--surface); color: var(--stone); font: 700 12px/1 var(--text); }
+.looker:is(:hover, [aria-pressed="true"]) .face { border-color: var(--focus); box-shadow: 0 0 0 1.5px var(--paper-ink), 0 0 0 3px var(--stone); }
+.looker.only .face { --size: 28px !important; }
+.looker.only .badge { width: 18px; height: 18px; }
+#panel:has(> .visits-here):not(.tall) { height: auto; }
+#panel h3.plain { color: var(--ink); font: 700 17px/1.3 var(--text); overflow-wrap: anywhere; }
+#panel a.btn { text-decoration: none; }
+
+/* Visits as lines that lead to their reports */
+.visits-of { display: grid; justify-items: start; gap: 6px; }
+/* The player wrote it, and it can be long. */
+.who small.specialty { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; white-space: normal; }
+.who:has(small.specialty) { padding-block: 5px; }
+
+.visit-rows { width: 100%; margin: 0; padding: 0; list-style: none; }
+.visit-rows a { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; margin-inline: -8px; padding: 12px 8px; border-radius: 8px; color: inherit; text-decoration: none; }
+.visit-rows a:hover { background: var(--row-over); }
+.visit-rows .art { align-self: start; padding-top: 2px; color: var(--sign); }
+.visit-rows .grow { display: grid; gap: 2px; }
+.visit-rows strong { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.visit-rows small { color: var(--soft); font-size: 14px; line-height: 1.4; }
+.visit-rows time { font-variant-numeric: tabular-nums; }
+.gist { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; padding-top: 2px; font-size: 0.94em; line-height: 1.45; color: var(--list-ink); overflow-wrap: anywhere; }
+.gist.left { -webkit-line-clamp: 2; color: var(--soft); }
+.gist b { font-weight: 600; }
+.strayed { display: flex; align-items: flex-start; gap: 7px; padding-top: 4px; color: var(--link); font-size: 15px; font-weight: 600; line-height: 1.35; }
+.strayed .icon { margin-top: 2px; }
+
+/* An advisor's own page */
+.arms .caveat { max-width: 46ch; margin-top: -6px; font-size: 15px; line-height: 1.4; }
+.about .wrong { display: grid; gap: 12px; margin-bottom: 24px; }
+.about .wrong:empty { display: none; }
+.plea { font-size: 16px; }
+.screen .plea { padding: 14px 16px; border-radius: 12px; }
+.screen .plea .btn { min-height: 44px; }
+#council .plea a.btn { display: inline-flex; }
+.about .parting { margin-top: 36px; }
+.about :is(.parting, .renaming) .btn { min-height: 44px; }
+.learned, .job-told { display: grid; gap: 12px; }
+.learned .muted, .job .muted, .about .drawer .muted { font-size: 15px; }
+.lessons { margin: 0; padding: 0; list-style: none; }
+.lessons li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 8px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.lessons li:first-child { border-top: 0; }
+.lessons p { text-wrap: pretty; overflow-wrap: anywhere; }
+.lessons small { grid-column: 1; color: var(--soft); font-size: 14.5px; line-height: 1.45; }
+.lessons li > .btn { grid-area: 1 / 2 / 3 / 3; width: 44px; min-height: 44px; margin-top: -8px; color: var(--soft); }
+.lessons li > .btn:hover { color: var(--ink); }
+.sure { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--tile); font-size: 16px; }
+.sure .btn { min-height: 44px; }
+.about h4 { font: 600 17px/1.4 var(--text); }
+.past > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; list-style: none; }
+.past > summary::-webkit-details-marker { display: none; }
+.past > summary .icon { color: var(--soft); transition: rotate 0.15s; }
+.past[open] > summary .icon { rotate: 180deg; }
+.past ol { display: grid; gap: 16px; margin: 0; padding: 0 0 8px; list-style: none; }
+.past li { display: grid; gap: 6px; font-size: 16px; }
+.past time { color: var(--soft); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.past li p b { margin-right: 8px; font-size: 14px; font-weight: 700; }
+.came-in b { color: var(--good); }
+.went { color: var(--soft); }
+.went b { color: var(--soft); }
+.job-told .prose { padding-bottom: 4px; }
+.about .job-told h4 + p { margin-top: -8px; }
+.about dl { display: grid; gap: 2px; margin: 0; }
+.about dt { color: var(--soft); font-size: 14.5px; }
+.about dd { margin: 0 0 10px; overflow-wrap: anywhere; }
+.about dd + dd { margin-top: -4px; }
+.about code { font: 14px/1.45 ui-monospace, "DejaVu Sans Mono", Menlo, monospace; overflow-wrap: anywhere; }
+.renaming textarea { max-height: 50dvh; font-size: 17px; line-height: 1.45; }
+.renaming textarea[rows="2"] { max-height: 30dvh; }
+.renaming textarea:not([rows="2"]) { min-height: 118px; }
+.renaming .field .muted { font-size: 15px; }
+.renaming .choice { display: flex; min-height: 0; padding: 0; }
+.renaming .choice label, .tick { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.renaming :is(input, select) { min-height: 44px; }
+.renaming :is(input[type="radio"], input[type="checkbox"]) { min-height: 0; }
+.renaming .field label.btn { justify-self: start; min-height: 44px; padding: 6px 16px 6px 12px; }
+.faces label:has(.framed) { border-radius: 14px; }
+.renaming .sr:focus-visible + .btn { outline: 2px solid var(--focus); outline-offset: 2px; }
+.renaming > div { display: grid; gap: 16px; }
+.trio { display: flex; gap: 10px; }
+
+/* What a visit found */
+.visit-top { display: grid; gap: 8px; }
+#council .visit-top h2 { font-size: 24px; line-height: 1.3; -webkit-line-clamp: none; }
+.where { display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+.where :is(svg) { margin-top: 3px; }
+.visit-top .plea, .beyond-bounds { margin-top: 10px; }
+.beyond-bounds { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--rim); border-radius: 12px; font-size: 16px; }
+.beyond-bounds .strayed { padding: 0; font-size: 17px; }
+.about :is(.beyond-bounds, .not-checked) ul { margin: 0; padding-left: 18px; }
+.not-checked { display: grid; gap: 6px; margin-top: 22px; padding: 14px 16px; border-radius: 12px; background: var(--tile); font-size: 16px; }
+.not-checked h3 { font: 600 16px/1.4 var(--text); }
+.not-checked p { overflow-wrap: anywhere; }
+.not-checked + .prose { margin-top: 26px; }
+.visit-top ~ .actions { margin-top: 20px; }
+.visit-top ~ .actions .btn { min-height: 44px; }
+.about .aside { margin-top: 22px; }
+.about .aside dl { padding: 6px 0 0; color: var(--ink); }
+
+/* In a conversation: what an advisor had the app do */
+.said:has(> .deed) { grid-template-columns: minmax(0, 1fr); }
+.aside.deed > summary > .icon:first-child { color: var(--muted); }
+.aside.deed > summary > .icon + .icon { color: var(--sign); }
+.said .deed { font-size: 15px; }

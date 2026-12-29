@@ -1,0 +1,6 @@
+.impeccable/
+node_modules/
+.env*
+.worktrees/
+
+/.openkey/

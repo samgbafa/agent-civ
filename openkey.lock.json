@@ -1,0 +1,21 @@
+{
+  "licenseSha256": "6120e3cee59967cd783a8bcc770ae828fc53f4ef799368a6fe54dd76c4b65368",
+  "builds": [
+    {
+      "file": "openkey.js",
+      "sdk": "0.12.2",
+      "core": "0.12.2",
+      "sdkIntegrity": "sha512-DOarcQHh5smbEBlVej33Fn1akA4GYmM5RFNtdAwYLhBjzidqFX/8hahFm4QcGOX718BpndIemmQGxavc/IqJng==",
+      "coreIntegrity": "sha512-YOJ8pW7olOO609pK+5zXTAgytaFroUruOam0RwD7VA1JHcCo74WgU6cyIDxOW9+xDJ0SLNOKoeufy8sJ6mGkWw==",
+      "sha256": "08e5f3a321bb706f4e5a362b66d7c262ec445974d71ffd640444dff15676dc60"
+    },
+    {
+      "file": "openkey-renew.js",
+      "sdk": "0.13.0-beta.12",
+      "core": "0.13.0-beta.12",
+      "sdkIntegrity": "sha512-OO3d0s2j4GLSIuOVQ50hHXBtCYtzNMt2QXoyo6fDuPWZnTTTQw4ORnqpzhLsONq+gOeiFsB3AjzikRXwLhUptQ==",
+      "coreIntegrity": "sha512-CBDpK/2y7OfSqS3kSINIlZw5ogUQ1B1lQV9V7xVkvmUhHdyf61Y8z2wuAMGXPiMf/exzkKpiVEhLBvaMPnYYGw==",
+      "sha256": "d14a680bc9ea5f1db25822b9b3adb2a33a6b1757af371223be919c4cdcbe54e7"
+    }
+  ]
+}

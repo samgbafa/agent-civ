@@ -1,0 +1,17 @@
+{
+  "name": "agent-civ",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node run-tests.mjs",
+    "setup:openkey": "node setup-openkey.mjs",
+    "vendor": "bun build vendor/three.js --outfile public/vendor/three.js --minify --target browser"
+  },
+  "devDependencies": {
+    "three": "^0.188.0"
+  }
+}

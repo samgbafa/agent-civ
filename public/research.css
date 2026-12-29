@@ -1,0 +1,129 @@
+/* The research view. See hud/research-tree.js and hud/research-page.js */
+.medal { flex: none; display: block; width: var(--size); height: var(--size); }
+.medal > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.medal .tile { fill: var(--tile); stroke: var(--ring); stroke-width: 1; stroke-linejoin: round; }
+.medal .icon { color: var(--ink); }
+.medal[data-state="idea"] .tile { fill: none; stroke-dasharray: 2.4 1.8; }
+.medal[data-state="idea"] .icon { color: var(--soft); }
+.medal[data-state="researching"] .tile { fill: var(--busy); stroke: var(--focus); }
+.medal:is([data-state="researched"], [data-state="used"]) .tile { fill: var(--accent); stroke: var(--main-edge); }
+.medal:is([data-state="researched"], [data-state="used"]) .icon { color: var(--on-accent); }
+.medal[data-state="used"] .tile { fill: var(--good); stroke: var(--good-edge); }
+
+/* One question */
+.finding { display: flex; align-items: flex-start; gap: 12px; min-width: 0; padding: 10px 12px 10px 10px; border: 1px solid var(--tile-line); border-radius: 12px; background: var(--row-over); }
+.finding:active { background: var(--tile-over); }
+@media (hover: hover) { .finding:hover { background: var(--row-here); border-color: var(--rim); } }
+.finding[data-state="researching"] { border-color: var(--busy-edge); }
+.finding[data-state="idea"] { border-style: dashed; background: none; }
+.finding .grow { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.finding strong { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-weight: 600; font-size: 17px; line-height: 1.3; }
+.finding > .dot { margin-top: 6px; }
+.facts-of { display: flex; flex-wrap: wrap; gap: 0 14px; min-width: 0; }
+.finding small { display: flex; max-width: 100%; align-items: center; gap: 6px; min-width: 0; color: var(--soft); font-size: 14.5px; line-height: 1.45; }
+.finding small span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.finding small.state-of { align-items: flex-start; }
+.finding small.state-of span { white-space: normal; overflow-wrap: anywhere; }
+.finding small.state-of .icon { margin-top: 3px; }
+.finding small .crest, .finding small .icon { flex: none; }
+.finding small.also { display: block; }
+.finding[data-state="researching"] .state-of { color: var(--busy-ink); }
+.finding[data-state="used"] .state-of { color: var(--good); }
+.finding.roomy { gap: 14px; padding: 16px 16px 16px 14px; }
+.finding.roomy strong { font-size: 20px; }
+.finding .point { margin-top: 8px; color: var(--reading); font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+
+/* From top to bottom. A line leads from each question to what builds on it */
+.branches { display: grid; gap: 26px; }
+.branches h2 { position: sticky; z-index: 1; top: -20px; margin: 0 -20px 6px; padding: 8px 20px; background: var(--page); color: var(--link); font: 700 17px/1.3 var(--title); overflow-wrap: anywhere; }
+.branches ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.branches li { position: relative; min-width: 0; }
+.branches li > ul { margin: 10px 0 0 32px; }
+.branches li li::before { content: ""; position: absolute; left: -18px; top: -10px; width: 18px; height: 42px; border: solid var(--rim); border-width: 0 0 2px 2px; border-bottom-left-radius: 10px; }
+.branches li li:not(:last-child)::after { content: ""; position: absolute; left: -18px; top: -10px; bottom: 0; border-left: 2px solid var(--rim); }
+.branches li li li li > ul { margin-left: 18px; } /* there is no more room to the right */
+
+/* From left to right */
+.screen .body.research:has(.eras) { padding-bottom: 28px; }
+.screen .body.research > .research-tree:has(.eras) { width: max-content; min-width: 100%; max-width: none; }
+.eras { --column: 250px; position: relative; display: grid; grid-template-columns: repeat(var(--columns), var(--column)); justify-content: start; align-items: start; gap: 12px 40px; }
+.eras:has(.roomy) { --column: 340px; }
+.eras .era { height: 100%; margin: 0 -20px; padding: 0 20px; border-left: 1px solid var(--rule); }
+.eras .era:first-of-type { border: 0; }
+.eras .era span { position: sticky; left: 0; color: var(--ink); font: 700 19px/1.3 var(--title); }
+.eras .lane { margin-top: 10px; pointer-events: none; }
+.eras .lane span { position: sticky; left: 0; color: var(--link); font: 600 15px/1.35 var(--text); }
+.eras .finding { position: relative; }
+.net { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.net path { fill: none; stroke: var(--frame); stroke-width: 2; }
+.net path[data-state="idea"] { stroke: var(--ring); stroke-dasharray: 5 5; }
+
+/* One report */
+.finding-page { display: grid; gap: 22px; }
+.finding-page > :empty { display: none; }
+.finding-head { display: grid; justify-items: start; gap: 6px; overflow-wrap: anywhere; }
+.finding-head .medal { margin-bottom: 4px; }
+.finding-head .asks { font-size: 26px; line-height: 1.25; }
+.area { color: var(--link); font-size: 15px; font-weight: 600; }
+.question { color: var(--reading); font-size: 17px; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; color: var(--soft); font-size: 15px; }
+.facts .state-of { overflow-wrap: anywhere; }
+.facts [data-state="used"] { color: var(--good); }
+.facts [data-state="used"] a { text-decoration: underline; text-underline-offset: 3px; }
+.facts .origin { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 0; }
+.main-point { display: grid; gap: 12px; justify-items: start; }
+.main-point > * { width: 100%; }
+.main-point > .btn { width: auto; }
+#council .main-point > .btn.main { color: var(--on-accent); }
+.main-point .prose { font-size: 19px; line-height: 1.5; }
+.main-point .ghost { height: 22px; }
+.finding-parts { display: grid; }
+.finding-parts > section { padding-block: 16px; border-top: 1px solid var(--rule); }
+.finding-parts > .folds-up { padding-block: 0; }
+.finding-parts h3 { margin: 0 0 8px; color: var(--link); font: 600 18px/1.35 var(--text); }
+.finding-parts .folds-up h3 { margin: 0; }
+.finding-parts > .btn { justify-self: start; color: var(--link); }
+.part-title { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 14px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.part-title > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.part-title small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; color: var(--soft); font-size: 15.5px; font-weight: 400; line-height: 1.45; }
+.part-title .icon { transition: rotate 0.15s; }
+.part-title[aria-expanded="true"] .icon { rotate: 180deg; }
+.folds-up > .prose { padding-bottom: 20px; }
+/* On a phone a wide table reads as one block for each of its rows, with the name of the column before each cell */
+@media (max-width: 700px) {
+  .stacked { overflow: visible; }
+  .stacked :is(table, tbody, tr, td) { display: block; width: 100%; max-width: none; }
+  .stacked tr:first-child { display: none; }
+  .stacked tr { padding: 12px 0; border-top: 1px solid var(--rule); }
+  .stacked td { padding: 0; border: 0; }
+  .stacked td + td { margin-top: 5px; }
+  .stacked td[data-of]:not([data-of=""])::before { content: attr(data-of) ": "; color: var(--soft); }
+}
+.cite { position: relative; display: inline; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-size: 0.85em; }
+.cite::after { content: ""; position: absolute; inset: -11px -9px; } /* for a thumb */
+.cited { padding: 10px 14px; border-left: 2px solid var(--frame); background: var(--row-over); font-size: 16px; }
+.finding-page .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ties { display: grid; gap: 18px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.ties h3 { margin-bottom: 4px; color: var(--soft); font: 600 15px/1.35 var(--text); }
+.ties ul { margin: 0; padding: 0; list-style: none; }
+.ties a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 0; }
+.ties a > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ties strong { display: block; font-weight: 600; line-height: 1.3; }
+.ties small { color: var(--soft); font-size: 14.5px; }
+.body.research .empty .icon { color: var(--sign); }
+
+/* Asking for research. Who gets it stands there once something is written */
+.to-whom { display: flex; align-items: center; gap: 10px; padding: 0 0 8px 4px; color: var(--soft); font-size: 15px; }
+.to-whom select { flex: 1; min-width: 0; min-height: 44px; }
+.desk:not(.begun, :focus-within) > .to-whom { display: none; }
+
+/* The sign of it on the map */
+.research-sign { color: inherit; text-decoration: none; }
+.research-sign:hover { background: var(--over); }
+@media (max-width: 700px) {
+  /* The bar has no room for it. It stands where Civilization has it, with the towns below it */
+  .research-sign { position: fixed; left: var(--float-left); top: calc(var(--top) + 12px); justify-content: center; width: var(--rail-target); height: var(--rail-target); padding: 0; border: 1px solid var(--frame); border-radius: 50%; background: var(--surface); box-shadow: var(--drop); }
+  .research-sign .icon { width: 24px; height: 24px; color: var(--link); }
+  .research-sign .dot { position: absolute; top: 0; right: 0; width: 13px; height: 13px; box-shadow: 0 0 0 2px var(--surface); }
+  :is(.sheeted, .aiming, .hailing) .research-sign { visibility: hidden; }
+}

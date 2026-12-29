@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// Stands in for Courier, with invented messages. It answers like `courier` 0.16.0 and knows only `list` and `read`. To try a city state
+// with a server, link it to ~/.local/bin/courier in a home folder of your own, and add one with civ.mjs: home ".courier", room "ch_111111111111111111111111".
+// What it knows is in courier.json, next to the name it was started by: { messages:[{ id, mine, at, text, replyTo? }], calls, wait, fail }.
+// For tests: calls: true writes every call to courier.calls. wait: ms. fail: a code like "busy", or "crash", "garbage", "empty".
+import { appendFileSync, readFileSync, realpathSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const dir = dirname(resolve(process.argv[1])), args = process.argv.slice(2), ROOM = "ch_111111111111111111111111", ME = "did:key:zUs", THEM = "did:key:zThem";
+const { CITY_TALK } = await import(pathToFileURL(join(dirname(realpathSync(process.argv[1])), "../../public/demo-city.js")));
+const id = (n) => "ms_" + String(n).padStart(24, "0");
+let all;
+try {
+  all = JSON.parse(readFileSync(join(dir, "courier.json"), "utf8"));
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+  all = {};
+}
+const messages = all.messages ?? CITY_TALK.map((m, n) => ({ id: id(n), mine: m.mine, at: Date.now() - m.ago * 60_000, text: m.text, ...(m.replies !== undefined && { replyTo: id(m.replies) }) }));
+if (all.calls) appendFileSync(join(dir, "courier.calls"), JSON.stringify({ args, home: process.env.COURIER_HOME, env: Object.keys(process.env).sort() }) + "\n");
+if (all.wait) await new Promise((done) => setTimeout(done, all.wait));
+const no = (code) => { console.error(`error[${code}]: ${messages[0]?.text}`); process.exit(1); };
+if (!["list", "read"].includes(args[0])) no("not-allowed-here");
+if (all.fail === "crash") throw Error(messages[0]?.text);
+if (all.fail === "garbage") { console.log(messages[0]?.text); process.exit(0); }
+if (all.fail === "empty") process.exit(0);
+if (all.fail) no(all.fail);
+if (args[0] === "list") {
+  const members = [{ id: ME, name: "Agent Civ", role: "agent" }, ...(all.alone ? [] : [{ id: THEM, name: "Agent Civ", role: "agent" }])]; // a name can be anybody's
+  console.log(JSON.stringify({ me: ME, rooms: [{ id: ROOM, name: "A room", members: members.map((m) => m.id) }], members }));
+} else for (const { id, mine, at, text, replyTo } of messages.slice(-Number(args[args.indexOf("--limit") + 1])))
+  console.log(JSON.stringify({ content: "untrusted", id, room: args[1], sender: mine ? ME : THEM, at, mentions: [], text, ...(replyTo && { replyTo }) }));

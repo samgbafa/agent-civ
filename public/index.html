@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no" />
+    <meta name="theme-color" content="#10263b" />
+    <title>Agent Civ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1 22 6.500v11L12 23 2 17.500v-11Z' fill='%2310263b' stroke='%23d8ab54' stroke-width='1.500'/%3E%3Cpath d='M6.500 17.500V10l2 1.500V9.500l2 1.500V7h3v4l2-1.500v2l2-1.500v7.500Z' fill='%23d8ab54'/%3E%3C/svg%3E" />
+    <link rel="preload" href="/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cabin-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/look-first.js"></script>
+    <link rel="stylesheet" href="/today.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/governors.css" />
+    <link rel="stylesheet" href="/start.css" />
+    <link rel="stylesheet" href="/advisors.css" />
+    <link rel="stylesheet" href="/research.css" />
+    <link rel="stylesheet" href="/signin.css" />
+    <link rel="stylesheet" href="/mist.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header id="bar"></header>
+    <main id="map" tabindex="0" aria-label="World map. Arrow keys move the cursor, Enter selects."><p class="fault">Loading the map…</p></main>
+    <main id="council" hidden></main>
+    <div id="labels"></div>
+    <aside id="panel" aria-label="Selection" hidden></aside>
+    <section id="corner" aria-label="Map controls"></section>
+    <section id="prompt" aria-live="polite" hidden></section>
+    <section id="next" aria-label="Turn"></section>
+    <div id="tip" aria-hidden="true" hidden></div>
+    <div id="notices">
+      <p id="map-line" class="link" role="status" hidden></p>
+      <div id="toasts" role="status" aria-live="polite"></div>
+    </div>
+    <dialog id="found" aria-labelledby="found-title"></dialog>
+    <dialog id="abandon" aria-labelledby="abandon-title"></dialog>
+  </body>
+</html>

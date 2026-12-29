@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "xterm 5.5.0 export assignment; TwoKeyMap is a class, not a credential"
+condition = "AND"
+paths = ['''^public/vendor/xterm\.js$''']
+regexTarget = "match"
+regexes = ['''^t\.FourKeyMap=t\.TwoKeyMap=void $''']
